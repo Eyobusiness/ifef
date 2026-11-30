@@ -1,0 +1,9 @@
+import { Component,inject } from '@angular/core';
+import { RouterLink,RouterLinkActive,RouterOutlet } from '@angular/router';
+import { AuthService } from '../../core/services/auth.service';
+@Component({
+  standalone:true,imports:[RouterOutlet,RouterLink,RouterLinkActive],
+  template:`<header class="public-header"><a routerLink="/" class="brand"><span>F</span> FEMME<b>+</b></a><nav><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Accueil</a><a routerLink="/talents" routerLinkActive="active">Talents</a></nav><a class="btn btn-primary" routerLink="/connexion">Connexion</a></header><router-outlet/><footer><div class="container"><div><strong>FEMME+</strong><p>De la formation à l’emploi, révélons les talents.</p></div><div>© 2026 IFEF — Prototype démonstration</div></div></footer>`,
+  styles:[`:host{display:block;padding-top:72px}.public-header{height:72px;display:flex;align-items:center;gap:32px;padding:0 max(24px,calc((100% - 1180px)/2));background:#fff;border-bottom:1px solid var(--line);position:fixed;inset:0 0 auto;z-index:50}.brand{text-decoration:none;font:800 1.15rem 'Manrope';margin-right:auto}.brand span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--primary);color:#fff}.brand b{color:var(--amber)}nav{display:flex;gap:22px}nav a{text-decoration:none;font-weight:700;color:var(--muted)}nav a.active{color:var(--primary)}footer{background:#26172a;color:#fff;margin-top:80px;padding:32px 0}footer .container{display:flex;justify-content:space-between;align-items:center}.public-header .btn{min-height:40px}@media(max-width:700px){:host{padding-top:64px}.public-header{height:64px;padding:0 12px;gap:10px}.public-header nav{display:none}.public-header .btn{padding:8px 10px}footer .container{display:grid;gap:12px}}`]
+})
+export class PublicLayoutComponent {}
