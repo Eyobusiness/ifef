@@ -1,6 +1,10 @@
 import { Injectable,signal,computed } from '@angular/core';
 import { StoreService } from './store.service';
 export type Role='public'|'learner'|'company'|'admin';
+export const LEARNER_DEMO_PASSWORD='Demo123!';
+export type LearnerLoginResult=
+  |{ok:true;learnerId:string}
+  |{ok:false;reason:'not-found'|'wrong-password'};
 @Injectable({providedIn:'root'})
 export class AuthService {
   constructor(private store:StoreService){}
@@ -14,8 +18,15 @@ export class AuthService {
     if(email.toLowerCase()==='admin@femmeplus.demo'&&password==='Demo123!'){this.persist('admin','');return 'admin'}
     const company=this.store.companies().find(c=>c.email.toLowerCase()===email.toLowerCase()&&c.password===password);
     if(company){this.persistCompany(company.id);return 'company'}
-    if((email.toLowerCase()==='aicha@femmeplus.demo'||email.toLowerCase().endsWith('@femmeplus.demo'))&&password==='Demo123!'){this.persist('learner','L1');return 'learner'}
     return null;
+  }
+  loginLearnerByMatricule(matricule:string,password:string):LearnerLoginResult {
+    const normalizedMatricule=matricule.trim().toLocaleUpperCase();
+    const learner=this.store.learners().find(item=>item.matricule.trim().toLocaleUpperCase()===normalizedMatricule);
+    if(!learner)return {ok:false,reason:'not-found'};
+    if(password!==LEARNER_DEMO_PASSWORD)return {ok:false,reason:'wrong-password'};
+    this.persist('learner',learner.id);
+    return {ok:true,learnerId:learner.id};
   }
   loginLearner(learnerId:string){this.persist('learner',learnerId)}
   loginVisitor(){this.persist('public','');return 'public'}
