@@ -18,7 +18,7 @@ import { RouterLink } from '@angular/router';
           <div class="actions">
             <a routerLink="/talents" class="btn btn-primary">Découvrir les talents</a
             ><a routerLink="/inscription" class="btn btn-secondary">Créer mon compte</a
-            ><a href="#opportunites" class="btn btn-outline">Recruter avec MAKHER</a>
+            ><a routerLink="/entreprise/inscription" class="btn btn-outline">Recruter avec MAKHER</a>
           </div>
         </div>
         <div

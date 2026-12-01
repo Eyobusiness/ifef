@@ -12,7 +12,7 @@ import { AuthService } from '../../core/services/auth.service';
       <a routerLink="/" fragment="partenaires">Nos partenaires</a>
       <a routerLink="/" fragment="apropos">À propos</a>
     </nav>
-    <div class="header-actions"><a class="btn btn-secondary" routerLink="/connexion">Connexion</a><a class="btn btn-primary" routerLink="/inscription">Créer un compte</a></div>
+    <div class="header-actions"><a class="btn btn-secondary" routerLink="/connexion">Connexion</a><a class="btn btn-primary" routerLink="/entreprise/inscription">Créer un compte entreprise</a></div>
     <button class="menu-button" type="button" (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-label="Ouvrir le menu">☰</button>
   </header>
   @if(open()){<nav class="mobile-nav" aria-label="Menu mobile">
@@ -22,7 +22,7 @@ import { AuthService } from '../../core/services/auth.service';
     <a routerLink="/" fragment="partenaires" (click)="open.set(false)">Nos partenaires</a>
     <a routerLink="/" fragment="apropos" (click)="open.set(false)">À propos</a>
     <a routerLink="/connexion" (click)="open.set(false)">Connexion</a>
-    <a class="mobile-primary" routerLink="/inscription" (click)="open.set(false)">Créer un compte</a>
+    <a class="mobile-primary" routerLink="/entreprise/inscription" (click)="open.set(false)">Créer un compte entreprise</a>
   </nav>}
   <router-outlet/>
   <footer><div class="container"><div><strong>MAKHER</strong><p>Avec MAKHER, employer une femme, c’est construire une vie.</p></div><div>© 2026 IFEF — Prototype de démonstration</div></div></footer>`,

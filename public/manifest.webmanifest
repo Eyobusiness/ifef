@@ -1,16 +1,22 @@
 {
   "id": "./",
-  "name": "FEMME+ — De la formation à l’emploi",
-  "short_name": "FEMME+",
+  "name": "MAKHER — De la formation à l’emploi",
+  "short_name": "MAKHER",
   "description": "Valorisez vos compétences et accédez à de nouvelles opportunités professionnelles.",
   "lang": "fr",
   "display": "standalone",
   "orientation": "portrait",
   "scope": "./",
   "start_url": "./",
-  "theme_color": "#5a1f5c",
-  "background_color": "#f7f5f8",
+  "theme_color": "#5B0095",
+  "background_color": "#F8F7FA",
   "icons": [
+    {
+      "src": "icons/Logo MakHer.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "icons/icon-72x72.png",
       "sizes": "72x72",

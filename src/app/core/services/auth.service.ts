@@ -11,13 +11,13 @@ export class AuthService {
   isLearner=computed(()=>this.role()==='learner'); isAdmin=computed(()=>this.role()==='admin');
   isCompany=computed(()=>this.role()==='company');
   login(email:string,password:string):Role|null {
-    if(password!=='Demo123!')return null;
-    if(email==='admin@femmeplus.demo'){this.role.set('admin');this.persist('admin','');return 'admin'}
+    if(email.toLowerCase()==='admin@femmeplus.demo'&&password==='Demo123!'){this.persist('admin','');return 'admin'}
     const company=this.store.companies().find(c=>c.email.toLowerCase()===email.toLowerCase()&&c.password===password);
     if(company){this.persistCompany(company.id);return 'company'}
-    if(email==='aicha@femmeplus.demo'||email.endsWith('@femmeplus.demo')){this.role.set('learner');this.persist('learner','L1');return 'learner'}
+    if((email.toLowerCase()==='aicha@femmeplus.demo'||email.toLowerCase().endsWith('@femmeplus.demo'))&&password==='Demo123!'){this.persist('learner','L1');return 'learner'}
     return null;
   }
+  loginLearner(learnerId:string){this.persist('learner',learnerId)}
   loginVisitor(){this.persist('public','');return 'public'}
   private persist(role:Role,learnerId:string){this.role.set(role);this.learnerId.set(learnerId);localStorage.setItem('fp-role',role);localStorage.setItem('fp-user',learnerId)}
   private persistCompany(companyId:string){this.role.set('company');this.companyId.set(companyId);localStorage.setItem('fp-role','company');localStorage.setItem('makher-company-user',companyId)}
