@@ -43,8 +43,8 @@ interface LoginSlide {
             <img class="official-logo" ngSrc="/icons/Logo MakHer.png" width="192" height="64" alt="Logo MAKHER">
           </a>
           <span class="eyebrow">Espace apprenante</span>
-          <h1>Connexion apprenante</h1>
-          <p class="intro">Connectez-vous avec votre matricule IFEF et le mot de passe de démonstration.</p>
+          <h3>Connexion apprenante</h3>
+          <p>Connectez-vous avec votre matricule IFEF et le mot de passe de démonstration.</p>
 
           <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
             <div class="field">
