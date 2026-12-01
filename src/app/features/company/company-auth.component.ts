@@ -8,7 +8,7 @@ import { Company } from '../../core/models/models';
 @Component({
   standalone:true,
   imports:[ReactiveFormsModule,RouterLink],
-  template:`<main class="auth"><a routerLink="/" class="brand">MAKHER</a><section class="card">
+  template:`<main class="auth"><a routerLink="/" class="brand" aria-label="Retour à l’accueil"><img class="official-logo" src="/icons/Logo MakHer.png" alt="MakHer"></a><section class="card">
     <span class="eyebrow">Espace partenaire</span><h1>{{registering()?'Créer mon compte entreprise':'Connexion entreprise'}}</h1>
     @if(registering()){
       <form [formGroup]="registerForm" (ngSubmit)="register()">
