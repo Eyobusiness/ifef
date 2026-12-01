@@ -10,3 +10,22 @@ export interface PortfolioItem { id:string; learnerId:string; title:string; desc
 export interface Job { id:string; title:string; organization:string; specialty:string; contract:string; location:string; description:string; skills:string[]; published:boolean; publicationDate:string; deadline:string }
 export interface Application { id:string; learnerId:string; jobId:string; status:'Envoyée'|'Consultée'|'Présélectionnée'|'Entretien programmé'|'Acceptée'|'Refusée'; note:string; date:string }
 export interface Appointment { id:string; learnerId:string; date:string; time:string; type:string; organization:string; location:string; status:'Confirmé'|'Modifié'|'Annulé'; instructions:string }
+export interface Company {
+  id:string;
+  name:string;
+  sector:string;
+  contactName:string;
+  email:string;
+  phone:string;
+  city:string;
+  status:'En attente'|'Validé'|'Refusé'|'Suspendu';
+}
+export interface Partner {
+  id:string;
+  name:string;
+  description:string;
+  website:string;
+  type:string;
+  logo:string;
+  active:boolean;
+}

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { learnerGuard, adminGuard } from './core/guards/auth.guard';
+import { learnerGuard, adminGuard, companyGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {path:'',loadComponent:()=>import('./features/public/public-layout.component').then(m=>m.PublicLayoutComponent),children:[
@@ -9,6 +9,12 @@ export const routes: Routes = [
   ]},
   {path:'connexion',loadComponent:()=>import('./features/auth/login.component').then(m=>m.LoginComponent)},
   {path:'inscription',loadComponent:()=>import('./features/auth/register.component').then(m=>m.RegisterComponent)},
+  {path:'entreprise',canActivate:[companyGuard],loadComponent:()=>import('./features/company/company-layout.component').then(m=>m.CompanyLayoutComponent),children:[
+    {path:'dashboard',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
+    {path:'talents',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
+    {path:'demandes',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
+    {path:'',pathMatch:'full',redirectTo:'dashboard'}
+  ]},
   {path:'espace',canActivate:[learnerGuard],loadComponent:()=>import('./features/learner/learner-layout.component').then(m=>m.LearnerLayoutComponent),children:[
     {path:'dashboard',loadComponent:()=>import('./features/learner/dashboard.component').then(m=>m.LearnerDashboardComponent)},
     {path:'mon-profil',loadComponent:()=>import('./features/learner/profile.component').then(m=>m.LearnerProfileComponent)},
