@@ -9,16 +9,63 @@ export interface Learner {
 export interface PortfolioItem { id:string; learnerId:string; title:string; description:string; specialty:string; skills:string[]; date:string; image:string }
 export interface Job { id:string; title:string; organization:string; specialty:string; contract:string; location:string; description:string; skills:string[]; published:boolean; publicationDate:string; deadline:string }
 export interface Application { id:string; learnerId:string; jobId:string; status:'Envoyée'|'Consultée'|'Présélectionnée'|'Entretien programmé'|'Acceptée'|'Refusée'; note:string; date:string }
-export interface Appointment { id:string; learnerId:string; date:string; time:string; type:string; organization:string; location:string; status:'Confirmé'|'Modifié'|'Annulé'; instructions:string }
+export interface Appointment { id:string; learnerId:string; date:string; time:string; type:string; organization:string; location:string; status:'Confirmé'|'Modifié'|'Annulé'; instructions:string; companyId?:string; requestId?:string; modalities?:'Présentiel'|'Visioconférence'; profiles?:string[] }
 export interface Company {
   id:string;
   name:string;
   sector:string;
   contactName:string;
+  contactRole:string;
   email:string;
   phone:string;
   city:string;
+  address:string;
+  website:string;
+  description:string;
+  logo:string;
+  password:string;
   status:'En attente'|'Validé'|'Refusé'|'Suspendu';
+}
+export interface TalentSelection { companyId:string; learnerId:string; createdAt:string }
+export type RecruitmentRequestStatus =
+  'Brouillon'|'En attente de validation IFEF'|'En attente de l’accord des candidates'|
+  'Profils transmis'|'Entretiens en cours'|'Clôturée'|'Refusée'|'Annulée';
+export interface RecruitmentRequest {
+  id:string;
+  reference:string;
+  companyId:string;
+  subject:string;
+  description:string;
+  specialty:'Couture'|'Pâtisserie';
+  contract:'CDI'|'CDD'|'Stage'|'Apprentissage'|'Mission'|'Autre';
+  positions:number;
+  city:string;
+  desiredDate:string;
+  additionalInfo:string;
+  learnerIds:string[];
+  status:RecruitmentRequestStatus;
+  createdAt:string;
+  updatedAt:string;
+  comments:string[];
+  history:RecruitmentRequestHistory[];
+  learnerResponses:Record<string,'Acceptée'|'Refusée'|'En attente'>;
+}
+export interface RecruitmentRequestHistory {
+  id:string;
+  status:RecruitmentRequestStatus;
+  date:string;
+  description:string;
+  actor:'Entreprise'|'IFEF'|'Candidate';
+}
+export interface MakherNotification {
+  id:string;
+  companyId?:string;
+  learnerId?:string;
+  title:string;
+  message:string;
+  date:string;
+  read:boolean;
+  link:string;
 }
 export interface Partner {
   id:string;

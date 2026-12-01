@@ -9,10 +9,19 @@ export const routes: Routes = [
   ]},
   {path:'connexion',loadComponent:()=>import('./features/auth/login.component').then(m=>m.LoginComponent)},
   {path:'inscription',loadComponent:()=>import('./features/auth/register.component').then(m=>m.RegisterComponent)},
+  {path:'entreprise/connexion',loadComponent:()=>import('./features/company/company-auth.component').then(m=>m.CompanyAuthComponent)},
+  {path:'entreprise/inscription',loadComponent:()=>import('./features/company/company-auth.component').then(m=>m.CompanyAuthComponent)},
   {path:'entreprise',canActivate:[companyGuard],loadComponent:()=>import('./features/company/company-layout.component').then(m=>m.CompanyLayoutComponent),children:[
     {path:'dashboard',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
+    {path:'profil',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
     {path:'talents',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
+    {path:'talents/:id',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
+    {path:'selections',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
     {path:'demandes',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
+    {path:'demandes/:id',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
+    {path:'rendez-vous',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
+    {path:'parametres',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
+    {path:'notifications',loadComponent:()=>import('./features/company/company.component').then(m=>m.CompanyComponent)},
     {path:'',pathMatch:'full',redirectTo:'dashboard'}
   ]},
   {path:'espace',canActivate:[learnerGuard],loadComponent:()=>import('./features/learner/learner-layout.component').then(m=>m.LearnerLayoutComponent),children:[
@@ -24,12 +33,15 @@ export const routes: Routes = [
     {path:'candidatures',loadComponent:()=>import('./features/learner/applications.component').then(m=>m.LearnerApplicationsComponent)},
     {path:'rendez-vous',loadComponent:()=>import('./features/learner/appointments.component').then(m=>m.LearnerAppointmentsComponent)},
     {path:'parametres',loadComponent:()=>import('./features/learner/settings.component').then(m=>m.LearnerSettingsComponent)},
+    {path:'mises-en-relation',loadComponent:()=>import('./features/learner/relations.component').then(m=>m.LearnerRelationsComponent)},
     {path:'',pathMatch:'full',redirectTo:'dashboard'}
   ]},
   {path:'admin',canActivate:[adminGuard],loadComponent:()=>import('./features/admin/admin-layout.component').then(m=>m.AdminLayoutComponent),children:[
     {path:'dashboard',loadComponent:()=>import('./features/admin/admin-pages.component').then(m=>m.AdminPagesComponent)},
     {path:'apprenantes',loadComponent:()=>import('./features/admin/admin-pages.component').then(m=>m.AdminPagesComponent)},
     {path:'apprenantes/:id',loadComponent:()=>import('./features/admin/admin-pages.component').then(m=>m.AdminPagesComponent)},
+    {path:'entreprises',loadComponent:()=>import('./features/admin/admin-pages.component').then(m=>m.AdminPagesComponent)},
+    {path:'demandes',loadComponent:()=>import('./features/admin/admin-pages.component').then(m=>m.AdminPagesComponent)},
     {path:'offres',loadComponent:()=>import('./features/admin/admin-pages.component').then(m=>m.AdminPagesComponent)},
     {path:'candidatures',loadComponent:()=>import('./features/admin/admin-pages.component').then(m=>m.AdminPagesComponent)},
     {path:'rendez-vous',loadComponent:()=>import('./features/admin/admin-pages.component').then(m=>m.AdminPagesComponent)},
