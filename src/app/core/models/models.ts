@@ -1,12 +1,28 @@
 export type ProfessionalStatus = 'En recherche d’emploi'|'En activité salariée'|'Entrepreneure'|'En stage'|'En formation complémentaire'|'Situation à confirmer';
+export type SkillLevel = 'Débutante'|'Intermédiaire'|'Avancée'|'Experte';
+export interface ProfessionalSkill { name:string; level:SkillLevel }
+export type ExperienceType = 'Stage'|'Emploi'|'Apprentissage'|'Activité indépendante'|'Expérience pratique';
+export interface ProfessionalExperience {
+  id:string; organization:string; position:string; type:ExperienceType;
+  startDate:string; endDate:string; current:boolean; description:string; skills:string[];
+}
+export interface EducationRecord {
+  id:string; title:string; institution:string; year:number; diploma:string; certifications:string[];
+}
+export type AvailabilityStatus =
+  'Disponible immédiatement'|'Disponible à partir d’une date'|'En activité'|
+  'Recherche de stage'|'Recherche d’emploi'|'Recherche de commandes'|
+  'Disponible pour des missions ponctuelles';
 export interface Learner {
   id:string; matricule:string; firstName:string; lastName:string; email:string;
   school:string; specialty:string; year:number; city:string; status:ProfessionalStatus;
   verification:'Vérifiée'|'En attente'; publicProfile:boolean; showName:boolean; showPhoto:boolean;
   showSchool:boolean; showPortfolio:boolean; allowContact:boolean; photo:string;
-  description:string; skills:string[]; qualifications:string[]; jobConfirmed:boolean;
+  description:string; skills:ProfessionalSkill[]; qualifications:string[]; jobConfirmed:boolean;
+  experiences?:ProfessionalExperience[]; education?:EducationRecord[];
+  availability?:AvailabilityStatus; availableFrom?:string; showAvailability?:boolean; demo?:boolean;
 }
-export interface PortfolioItem { id:string; learnerId:string; title:string; description:string; specialty:string; skills:string[]; date:string; image:string }
+export interface PortfolioItem { id:string; learnerId:string; title:string; description:string; specialty:string; skills:string[]; date:string; image:string; type?:string }
 export interface Job { id:string; title:string; organization:string; specialty:string; contract:string; location:string; description:string; skills:string[]; published:boolean; publicationDate:string; deadline:string }
 export interface Application { id:string; learnerId:string; jobId:string; status:'Envoyée'|'Consultée'|'Présélectionnée'|'Entretien programmé'|'Acceptée'|'Refusée'; note:string; date:string }
 export interface Appointment { id:string; learnerId:string; date:string; time:string; type:string; organization:string; location:string; status:'Confirmé'|'Modifié'|'Annulé'; instructions:string; companyId?:string; requestId?:string; modalities?:'Présentiel'|'Visioconférence'; profiles?:string[] }

@@ -61,17 +61,19 @@ export const mockLearners: Learner[] = names.map((n, i) => ({
   allowContact: true,
   photo:
     i % 3 === 0
-      ? 'https://img.freepik.com/photos-premium/couturiere-africaine-coude-vetements-lieu-travail-du-tailleur-machine-coudre-rouleaux-tissu-fil_660230-6208.jpg'
+      ? '/images/portrait-aicha.png'
       : i % 3 === 1
-        ? 'https://tse2.mm.bing.net/th/id/OIP.ZqpRBDV9sqAP4g5gKFvxegHaHa?r=0&pid=ImgDet&w=192&h=192&c=7&o=7&rm=3'
-        : 'https://tse4.mm.bing.net/th/id/OIP.K_1a_dBjCn3M4sPRPG1eLQHaE8?r=0&pid=ImgDet&w=192&h=128&c=7&o=7&rm=3',
+        ? '/images/portrait-mariam.png'
+        : '/images/portrait-fatou.png',
   description: `Professionnelle dynamique spécialisée en ${specialties[i % specialties.length]}, avec le goût du travail bien fait et l’envie de grandir.`,
   skills:
-    i % 2
+    (i % 2
       ? ['Créativité', 'Organisation', 'Travail en équipe']
-      : ['Autonomie', 'Service client', 'Gestion du temps'],
-  qualifications: ['Diplôme professionnel', 'Formation pratique'],
+      : ['Autonomie', 'Service client', 'Gestion du temps']
+    ).map(name => ({ name, level: 'Intermédiaire' as const })),
+  qualifications: [],
   jobConfirmed: i % 5 === 1,
+  demo: true,
 }));
 
 export const mockJobs: Job[] = [
@@ -196,7 +198,8 @@ export const mockPortfolio: PortfolioItem[] = Array.from({ length: 12 }, (_, i) 
   specialty: specialties[i % specialties.length],
   skills: ['Créativité', 'Précision', 'Service client'],
   date: `2026-${String((i % 9) + 1).padStart(2, '0')}-${String((i % 27) + 1).padStart(2, '0')}`,
-  image: `https://tse1.explicit.bing.net/th/id/OIP.QImGBgZRrZBtqhHxH11M4wHaE8?r=0&pid=ImgDet&w=192&h=128&c=7&o=7&rm=3`,
+  image: '/images/atelier.png',
+  type: 'Réalisation de démonstration',
 }));
 export const mockApplications: Application[] = Array.from({ length: 10 }, (_, i) => ({
   id: `A${i + 1}`,
